@@ -3,188 +3,362 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="FinWise Strategies: servicios contables, declaraciones tributarias, facturación electrónica, asesoría y herramientas digitales para tu negocio en Olmos, Lambayeque.">
-<meta name="theme-color" content="#081b33">
-<title>FinWise Strategies | Estudio Contable</title>
+<meta name="description" content="FinWise Strategies: servicios contables premium, declaraciones tributarias y asesoría financiera estratégica en Olmos, Lambayeque.">
+<meta name="theme-color" content="#050A14">
+<title>FinWise Strategies | Estudio Contable Premium</title>
 
-<!-- Librería de Animaciones al hacer Scroll (AOS) -->
+<!-- Fuentes Premium: Playfair Display (Elegancia) + Plus Jakarta Sans (Modernidad) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Librería de Animaciones (AOS) -->
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
 <style>
-:root{
-  --navy:#081b33;--navy2:#102b4d;--navy-light:#1a3a5f;
-  --gold:#d7b56d;--gold-light:#e8cc8d;
-  --cream:#f7f5f0;--ink:#172436;--muted:#657184;--white:#fff;--line:#e6e8ec;
-  --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
-  --shadow-md: 0 10px 15px -3px rgba(8,27,51,0.08);
-  --shadow-glow: 0 0 20px rgba(215,181,109,0.15);
+:root {
+  --bg-dark: #050A14;
+  --bg-dark-soft: #0B1324;
+  --bg-light: #FAFAF9;
+  --gold: #C9A962;
+  --gold-light: #E2C98E;
+  --gold-dim: rgba(201, 169, 98, 0.15);
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-dark: #0F172A;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-dark: rgba(15, 23, 42, 0.08);
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Inter',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.6;overflow-x:hidden}
-a{color:inherit;text-decoration:none;transition:color .3s ease}.wrap{width:min(1120px,92%);margin:auto}
 
-/* HEADER */
-header{position:sticky;top:0;z-index:50;background:rgba(8,27,51,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:white;border-bottom:1px solid rgba(255,255,255,0.08);transition:all .3s ease}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
-.brand-logo{width:44px;height:44px;object-fit:cover;border-radius:10px;border:1.5px solid var(--gold);background:var(--navy)}
-.brand-name{display:flex;flex-direction:column;line-height:1.2}
-.brand small{display:block;font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:600}
-.links{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500}
-.links a{position:relative}
-.links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s ease}
-.links a:hover{color:var(--gold)}
-.links a:hover::after{width:100%}
-.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;transition:all .3s cubic-bezier(0.4, 0, 0.2, 1);border:none;cursor:pointer}
-.navcta,.btn.gold{background:linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);color:var(--navy);box-shadow:0 4px 12px rgba(215,181,109,0.3)}
-.btn.outline{background:transparent;border:1.5px solid rgba(255,255,255,0.3);color:white}
-.btn:hover,.navcta:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(215,181,109,0.4)}
-.btn .arrow{transition:transform .3s ease}
-.btn:hover .arrow{transform:translateX(4px)}
-.menu{display:none;background:none;border:1px solid rgba(255,255,255,0.3);color:white;border-radius:8px;padding:8px 11px;font-size:20px;cursor:pointer}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
 
-/* HERO */
-.hero{background:radial-gradient(ellipse at 80% 20%, #1a3a5f 0%, transparent 50%), linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);color:white;overflow:hidden;position:relative}
-.hero::before{content:"";position:absolute;width:600px;height:600px;border:1px solid rgba(215,181,109,0.1);border-radius:50%;right:-200px;bottom:-300px;animation: pulse-slow 8s infinite alternate}
-@keyframes pulse-slow{0%{transform:scale(1);opacity:0.5}100%{transform:scale(1.1);opacity:0.8}}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:60px;padding:100px 0 110px;position:relative;z-index:1}
-.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800;margin-bottom:8px}
-.hero h1{font-size:clamp(40px,5.5vw,68px);line-height:1.05;letter-spacing:-2px;margin:0 0 24px;max-width:720px}
-.hero h1 em{font-family:'Georgia',serif;font-weight:400;font-style:italic;color:var(--gold)}
-.hero p{font-size:18px;line-height:1.7;color:#d6deea;max-width:540px}
-.actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
-.trustline{display:flex;gap:24px;flex-wrap:wrap;margin-top:40px;color:#dce4ee;font-size:13px;font-weight:500}
-.trustline span::before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-3px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23d7b56d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");background-size:contain}
+/* Textura de ruido sutil para sensación "cinemática" premium */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
 
-/* HERO CARD (Glassmorphism) */
-.hero-card{border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:36px;border-radius:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)}
-.hero-card .mini{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:800}
-.hero-card h2{font-size:24px;line-height:1.3;margin:16px 0;color:white}
-.hero-card p{font-size:15px;color:#cbd5e1;margin-bottom:24px}
-.metric{display:flex;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;margin-top:18px}
-.metric-icon{width:44px;height:44px;border-radius:12px;background:rgba(215,181,109,0.1);color:var(--gold);display:grid;place-items:center;flex-shrink:0}
-.metric strong{display:block;font-size:14px;color:white}
-.metric small{color:#94a3b8;font-size:13px}
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.15; }
+a { text-decoration: none; color: inherit; transition: color 0.3s var(--ease-premium); }
+.wrap { width: min(1200px, 92%); margin: auto; }
+
+/* HEADER PREMIUM */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5, 10, 20, 0.85);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: all 0.4s var(--ease-premium);
+}
+.nav { min-height: 80px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--bg-dark); display: grid; place-items: center;
+  font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text span { font-size: 16px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; }
+.brand-text small { font-size: 10px; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold); font-weight: 600; }
+
+.links { display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+.links a { position: relative; color: var(--text-primary); }
+.links a::after {
+  content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 1.5px;
+  background: var(--gold); transition: width 0.4s var(--ease-premium);
+}
+.links a:hover { color: var(--gold); }
+.links a:hover::after { width: 100%; }
+
+.btn-premium {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; border-radius: 100px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--bg-dark); font-weight: 700; font-size: 14px; letter-spacing: 0.3px;
+  border: none; cursor: pointer;
+  transition: all 0.4s var(--ease-premium);
+  box-shadow: 0 4px 20px rgba(201, 169, 98, 0.25);
+}
+.btn-premium:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201, 169, 98, 0.4); }
+.btn-premium .arrow { transition: transform 0.4s var(--ease-premium); }
+.btn-premium:hover .arrow { transform: translateX(4px); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; border-radius: 100px;
+  background: transparent; border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text-primary); font-weight: 600; font-size: 14px;
+  transition: all 0.4s var(--ease-premium);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.menu-toggle { display: none; background: none; border: none; color: var(--text-primary); cursor: pointer; }
+
+/* HERO SECTION */
+.hero {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+  padding: 140px 0 120px;
+}
+/* Ambient glow effect */
+.hero::before {
+  content: ''; position: absolute; top: -20%; right: -10%; width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(201, 169, 98, 0.08) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(80px); animation: float 10s ease-in-out infinite alternate;
+}
+@keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(-30px, 30px); } }
+
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 24px;
+}
+.eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+
+.hero h1 { font-size: clamp(48px, 6vw, 76px); letter-spacing: -2px; margin-bottom: 28px; }
+.hero h1 em { font-style: italic; color: var(--gold); font-weight: 400; }
+.hero p { font-size: 18px; color: var(--text-muted); max-width: 520px; margin-bottom: 40px; line-height: 1.8; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.trust-badges { display: flex; gap: 32px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border-subtle); }
+.trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.trust-item svg { width: 18px; height: 18px; color: var(--gold); }
+
+/* Glass Card Premium */
+.hero-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px; padding: 40px;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.2);
+}
+.hero-card .tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 20px; display: block; }
+.hero-card h3 { font-size: 26px; color: var(--text-primary); margin-bottom: 16px; }
+.hero-card p { font-size: 15px; color: var(--text-muted); margin-bottom: 32px; }
+.metric-row { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-top: 1px solid var(--border-subtle); }
+.metric-row:first-of-type { border-top: none; padding-top: 0; }
+.metric-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--gold-dim); color: var(--gold);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.metric-text strong { display: block; font-size: 15px; color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; }
+.metric-text span { font-size: 13px; color: var(--text-muted); }
 
 /* SECTIONS GENERAL */
-section{padding:90px 0}
-.section-head{max-width:700px;margin:0 auto 48px;text-align:center}
-.section-head .eyebrow{color:#9a762e}
-.section-head h2{font-size:clamp(32px,4vw,44px);line-height:1.15;letter-spacing:-1px;color:var(--navy);margin:12px 0}
-.section-head p{color:var(--muted);font-size:17px;margin:0}
+section { padding: 120px 0; }
+.section-header { text-align: center; max-width: 680px; margin: 0 auto 72px; }
+.section-header .eyebrow { color: var(--gold); justify-content: center; }
+.section-header .eyebrow::before { display: none; }
+.section-header h2 { font-size: clamp(36px, 4.5vw, 52px); letter-spacing: -1.5px; color: var(--text-dark); margin-bottom: 20px; }
+.section-header p { font-size: 18px; color: #64748B; }
 
-/* SERVICES */
-.services{background:var(--cream)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{background:white;border:1px solid rgba(0,0,0,0.04);border-radius:20px;padding:32px;box-shadow:var(--shadow-sm);transition:all .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);position:relative;overflow:hidden}
-.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg, var(--gold), var(--gold-light));transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
-.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-md), var(--shadow-glow)}
-.card:hover::before{transform:scaleX(1)}
-.card-icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg, #fdfbf7 0%, #f5eddc 100%);color:#8b6927;display:grid;place-items:center;margin-bottom:20px}
-.card-icon svg{width:26px;height:26px;stroke-width:1.5}
-.card h3{font-size:19px;color:var(--navy);margin:0 0 10px;font-weight:700}
-.card p{font-size:15px;color:var(--muted);margin:0;line-height:1.6}
-.card a{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:14px;color:#896821;font-weight:700;transition:gap .3s ease}
-.card a:hover{gap:10px;color:var(--navy)}
+/* SERVICES (Light Theme) */
+.services { background: var(--bg-light); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.service-card {
+  background: #fff; border: 1px solid var(--border-dark); border-radius: 20px; padding: 40px 32px;
+  transition: all 0.5s var(--ease-premium); position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-premium);
+}
+.service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); border-color: transparent; }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+  width: 56px; height: 56px; border-radius: 16px; background: var(--bg-light);
+  color: var(--gold); display: grid; place-items: center; margin-bottom: 28px;
+  transition: all 0.4s var(--ease-premium);
+}
+.service-card:hover .service-icon { background: var(--gold); color: #fff; }
+.service-card h3 { font-size: 20px; color: var(--text-dark); margin-bottom: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
+.service-card p { font-size: 15px; color: #64748B; line-height: 1.7; margin-bottom: 24px; }
+.service-link {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--gold);
+  transition: gap 0.3s var(--ease-premium);
+}
+.service-link:hover { gap: 12px; }
+
+/* DIGITAL PRODUCT (Dark Theme) */
+.digital { background: var(--bg-dark); color: var(--text-primary); }
+.digital .section-header h2 { color: var(--text-primary); }
+.digital .section-header p { color: var(--text-muted); }
+.digital-showcase {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center;
+  background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid var(--border-subtle); border-radius: 32px; padding: clamp(32px, 5vw, 64px);
+  position: relative; overflow: hidden;
+}
+.digital-showcase::after {
+  content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201, 169, 98, 0.1) 0%, transparent 70%); filter: blur(60px);
+}
+.digital-content { position: relative; z-index: 2; }
+.digital-content h3 { font-size: clamp(32px, 4vw, 44px); margin: 20px 0 24px; }
+.digital-list { list-style: none; margin: 32px 0; display: grid; gap: 16px; }
+.digital-list li { display: flex; align-items: center; gap: 14px; font-size: 16px; color: var(--text-muted); }
+.digital-list li svg { width: 22px; height: 22px; color: var(--gold); flex-shrink: 0; }
+
+.product-card {
+  background: rgba(5, 10, 20, 0.6); border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px); border-radius: 24px; padding: 40px; position: relative; z-index: 2;
+}
+.product-badge {
+  display: inline-block; padding: 8px 16px; border-radius: 100px;
+  background: var(--gold-dim); color: var(--gold); font-size: 11px; font-weight: 800;
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px;
+}
+.product-card h4 { font-size: 24px; color: var(--text-primary); margin-bottom: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
+.price-tag { display: flex; align-items: baseline; gap: 12px; margin: 24px 0; }
+.price-tag strong { font-size: 48px; color: var(--gold); font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1; }
+.price-tag span { font-size: 14px; color: var(--text-muted); }
+.product-card .btn-premium { width: 100%; justify-content: center; margin-top: 8px; }
 
 /* ABOUT */
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
-.about-panel{min-height:380px;border-radius:24px;background:linear-gradient(145deg, var(--navy), var(--navy-light));padding:40px;color:white;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:var(--shadow-md)}
-.about-panel::after{content:"FW";font-family:'Georgia',serif;position:absolute;right:-20px;bottom:-80px;font-size:250px;color:rgba(255,255,255,0.03);font-weight:900;line-height:1}
-.about-panel .big{font-family:'Georgia',serif;color:var(--gold);font-size:48px;line-height:1.1;position:relative;z-index:1}
-.about-panel p{color:#cbd5e1;position:relative;z-index:1;font-size:16px}
-.about-copy h2{font-size:clamp(32px,4vw,44px);line-height:1.15;color:var(--navy);letter-spacing:-1px;margin-bottom:16px}
-.about-copy>p{color:var(--muted);font-size:16px;line-height:1.7}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
-.check{font-size:15px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:10px}
-.check svg{width:22px;height:22px;color:var(--gold);flex-shrink:0}
+.about { background: var(--bg-light); }
+.about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center; }
+.about-visual {
+  position: relative; border-radius: 24px; overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-soft) 100%);
+  padding: 48px; color: var(--text-primary); min-height: 420px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.about-visual::before {
+  content: 'FW'; position: absolute; bottom: -40px; right: -20px;
+  font-family: 'Playfair Display', serif; font-size: 280px; font-weight: 700;
+  color: rgba(255,255,255,0.02); line-height: 1;
+}
+.about-visual h3 { font-size: 42px; color: var(--gold); margin-bottom: 16px; position: relative; z-index: 2; }
+.about-visual p { font-size: 18px; color: var(--text-muted); position: relative; z-index: 2; max-width: 400px; }
+.about-content h2 { font-size: clamp(36px, 4vw, 48px); letter-spacing: -1px; margin-bottom: 24px; }
+.about-content > p { font-size: 17px; color: #475569; margin-bottom: 16px; line-height: 1.8; }
+.features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+.feature-item { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: var(--text-dark); }
+.feature-item svg { width: 20px; height: 20px; color: var(--gold); }
 
 /* STEPS */
-.steps{background:var(--navy);color:white}
-.steps .section-head h2{color:white}
-.steps .section-head p{color:#94a3b8}
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.step{border-top:2px solid rgba(215,181,109,0.3);padding-top:28px;transition:border-color .3s ease}
-.step:hover{border-color:var(--gold)}
-.step b{font-family:'Georgia',serif;color:var(--gold);font-size:42px;display:block;margin-bottom:8px}
-.step h3{margin:0 0 10px;font-size:20px;font-weight:700}
-.step p{font-size:15px;color:#94a3b8;line-height:1.6}
-
-/* DIGITAL */
-.digital{background:var(--white)}
-.digital-panel{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;background:linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);border:1px solid rgba(215,181,109,0.2);border-radius:28px;padding:clamp(28px,5vw,56px);color:white;box-shadow:0 20px 60px rgba(8,27,51,0.15)}
-.digital-panel .eyebrow{color:var(--gold)}
-.digital-panel h2{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-1px;margin:12px 0}
-.digital-panel p{color:#cbd5e1;line-height:1.7}
-.digital-list{list-style:none;padding:0;margin:24px 0;display:grid;gap:14px}
-.digital-list li{display:flex;align-items:center;gap:12px;font-size:15px;color:#e2e8f0}
-.digital-list li svg{width:20px;height:20px;color:var(--gold);flex-shrink:0}
-.digital-product{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(10px);border-radius:24px;padding:32px}
-.digital-product .tag{display:inline-block;border-radius:999px;background:rgba(215,181,109,0.15);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.5px;padding:8px 14px;text-transform:uppercase;margin-bottom:16px}
-.digital-product h3{font-size:24px;margin:0 0 8px;color:white}
-.price-line{display:flex;align-items:baseline;gap:12px;margin:20px 0}
-.price-line strong{font-size:42px;color:var(--gold);line-height:1;font-weight:800}
-.price-line span{font-size:14px;color:#94a3b8}
-.digital-product .btn{width:100%;margin-top:16px}
-.digital-small{font-size:13px!important;color:#94a3b8!important;margin-bottom:0;line-height:1.5}
+.steps { background: var(--bg-dark); color: var(--text-primary); }
+.steps .section-header h2 { color: var(--text-primary); }
+.steps .section-header p { color: var(--text-muted); }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
+/* Linea conectora premium */
+.steps-grid::before {
+  content: ''; position: absolute; top: 40px; left: 15%; right: 15%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.3;
+}
+.step-card { text-align: center; position: relative; z-index: 2; padding: 0 20px; }
+.step-number {
+  width: 80px; height: 80px; margin: 0 auto 28px; border-radius: 50%;
+  background: var(--bg-dark-soft); border: 1px solid var(--border-subtle);
+  display: grid; place-items: center; font-family: 'Playfair Display', serif;
+  font-size: 28px; color: var(--gold); transition: all 0.4s var(--ease-premium);
+}
+.step-card:hover .step-number { background: var(--gold); color: var(--bg-dark); border-color: var(--gold); transform: scale(1.1); }
+.step-card h3 { font-size: 20px; margin-bottom: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
+.step-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
 
 /* CONTACT */
-.contact{background:var(--cream)}
-.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;align-items:stretch;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-md)}
-.contact-copy{background:var(--navy);color:white;padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
-.contact-copy h2{font-size:34px;line-height:1.15;margin:0 0 16px;color:white}
-.contact-copy > p{color:#94a3b8;margin-bottom:36px;line-height:1.6}
-.contact-item{display:flex;gap:16px;align-items:flex-start;margin-top:28px}
-.contact-item .icon-box{width:44px;height:44px;border-radius:12px;background:rgba(215,181,109,0.1);color:var(--gold);display:grid;place-items:center;flex-shrink:0}
-.contact-item strong{display:block;font-size:15px;color:white;margin-bottom:4px}
-.contact-item small{color:#94a3b8;font-size:14px}
+.contact { background: var(--bg-light); padding-bottom: 140px; }
+.contact-wrapper {
+  display: grid; grid-template-columns: 1fr 1.2fr; border-radius: 32px; overflow: hidden;
+  box-shadow: 0 32px 64px -12px rgba(0,0,0,0.1);
+}
+.contact-info {
+  background: var(--bg-dark); color: var(--text-primary); padding: 64px 48px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.contact-info h2 { font-size: 36px; margin-bottom: 16px; }
+.contact-info > p { color: var(--text-muted); margin-bottom: 48px; font-size: 16px; line-height: 1.7; }
+.contact-detail { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 32px; }
+.contact-detail .icon-box {
+  width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-subtle); display: grid; place-items: center; color: var(--gold); flex-shrink: 0;
+}
+.contact-detail strong { display: block; font-size: 16px; margin-bottom: 4px; font-family: 'Plus Jakarta Sans', sans-serif; }
+.contact-detail span { font-size: 14px; color: var(--text-muted); }
 
-.formbox{background:white;padding:48px 40px;border:1px solid var(--line)}
-.formbox h3{color:var(--navy);margin:0 0 8px;font-size:24px;font-weight:800}
-.formbox>p{color:var(--muted);font-size:15px;margin-top:0;margin-bottom:28px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.field{display:flex;flex-direction:column;gap:8px}
-.field.full{grid-column:1/-1}
-.field label{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:0.5px}
-.field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fafbfc;font:inherit;font-size:15px;color:var(--ink);transition:all .3s ease;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);background:white;box-shadow:0 0 0 4px rgba(215,181,109,0.1)}
-.field textarea{min-height:110px;resize:vertical}
-.formbox .btn{margin-top:24px;width:100%;padding:16px;font-size:16px}
-.note{font-size:12px!important;color:#94a3b8!important;margin-top:16px;text-align:center;line-height:1.5}
+.contact-form-box { background: #fff; padding: 64px 48px; }
+.contact-form-box h3 { font-size: 28px; margin-bottom: 8px; color: var(--text-dark); }
+.contact-form-box > p { color: #64748B; margin-bottom: 36px; font-size: 15px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 13px; font-weight: 700; color: var(--text-dark); letter-spacing: 0.5px; text-transform: uppercase; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 16px; border: 1.5px solid #E2E8F0; border-radius: 12px;
+  background: #F8FAFC; font-family: inherit; font-size: 15px; color: var(--text-dark);
+  transition: all 0.3s var(--ease-premium); outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold); background: #fff; box-shadow: 0 0 0 4px var(--gold-dim);
+}
+.form-group textarea { min-height: 120px; resize: vertical; }
+.form-disclaimer { font-size: 12px; color: #94A3B8; text-align: center; margin-top: 20px; line-height: 1.5; }
 
-/* FOOTER & FLOAT */
-footer{background:#050f1c;color:#64748b;padding:40px 0;border-top:1px solid rgba(255,255,255,0.05)}
-.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-.footer-row strong{color:white;font-size:18px}
-.social{display:flex;gap:20px;font-size:14px;font-weight:500}
-.social a:hover{color:var(--gold)}
+/* FOOTER */
+footer { background: var(--bg-dark); border-top: 1px solid var(--border-subtle); padding: 48px 0; color: var(--text-muted); }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+.footer-brand strong { color: var(--text-primary); font-size: 18px; display: block; margin-bottom: 4px; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 14px; font-weight: 500; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
 
-.wa-float{position:fixed;right:24px;bottom:24px;z-index:100;background:#25D366;color:white;padding:14px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(37,211,102,0.3);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;transition:transform .3s ease}
-.wa-float:hover{transform:scale(1.05)}
-.wa-float::before{content:'';position:absolute;width:100%;height:100%;border-radius:999px;background:#25D366;z-index:-1;animation: pulse-wa 2s infinite}
-@keyframes pulse-wa{0%{transform:scale(1);opacity:0.6}100%{transform:scale(1.5);opacity:0}}
+/* FLOATING WA */
+.wa-float {
+  position: fixed; bottom: 32px; right: 32px; z-index: 90;
+  background: #25D366; color: #fff; padding: 16px 24px; border-radius: 100px;
+  display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px;
+  box-shadow: 0 12px 32px rgba(37, 211, 102, 0.3);
+  transition: all 0.4s var(--ease-premium);
+}
+.wa-float:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 40px rgba(37, 211, 102, 0.4); }
+.wa-float svg { width: 22px; height: 22px; fill: currentColor; }
 
 /* RESPONSIVE */
-@media(max-width:900px){
-  .hero-grid,.about-grid,.contact-grid,.digital-panel{grid-template-columns:1fr}
-  .hero-grid{padding:70px 0}
-  .contact-grid{border-radius:20px}
-  .contact-copy{padding:36px 28px;border-radius:20px 20px 0 0}
-  .formbox{padding:36px 28px;border-radius:0 0 20px 20px}
-  .cards{grid-template-columns:1fr 1fr}
-  .steps-grid{grid-template-columns:1fr;gap:40px}
+@media (max-width: 1024px) {
+  .hero-grid, .digital-showcase, .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 48px; }
+  .hero { padding: 100px 0 80px; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: 1fr; gap: 48px; }
+  .steps-grid::before { display: none; }
+  .contact-info, .contact-form-box { padding: 40px 32px; }
 }
-@media(max-width:600px){
-  .cards{grid-template-columns:1fr}
-  .hero h1{letter-spacing:-1px}
-  .formgrid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .checks{grid-template-columns:1fr}
-  .links{display:none;position:absolute;left:0;right:0;top:76px;background:var(--navy);padding:24px;flex-direction:column;align-items:stretch;border-top:1px solid rgba(255,255,255,0.1);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
-  .links.open{display:flex}
-  .menu{display:block}
-  .wa-float{right:16px;bottom:16px;padding:12px 16px;font-size:14px}
-  .wa-float span{display:none} /* Solo icono en móvil muy pequeño */
+@media (max-width: 768px) {
+  .links { 
+    display: none; position: absolute; top: 80px; left: 0; right: 0; 
+    background: var(--bg-dark); flex-direction: column; padding: 32px; 
+    border-bottom: 1px solid var(--border-subtle); gap: 24px;
+  }
+  .links.active { display: flex; }
+  .menu-toggle { display: block; }
+  .services-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .trust-badges { flex-direction: column; gap: 16px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn-premium, .hero-actions .btn-outline { width: 100%; justify-content: center; }
+  .wa-float span { display: none; }
+  .wa-float { padding: 16px; border-radius: 50%; bottom: 24px; right: 24px; }
 }
 </style>
 </head>
@@ -192,13 +366,15 @@ footer{background:#050f1c;color:#64748b;padding:40px 0;border-top:1px solid rgba
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#inicio" aria-label="FinWise Strategies inicio">
-      <!-- Placeholder para tu logo, usa un SVG o imagen real -->
-      <div class="brand-logo" style="display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:20px;font-weight:bold">FW</div>
-      <span class="brand-name">FinWise Strategies<small>ESTUDIO CONTABLE</small></span>
+    <a class="brand" href="#inicio">
+      <div class="brand-mark">FW</div>
+      <div class="brand-text">
+        <span>FinWise Strategies</span>
+        <small>Estudio Contable</small>
+      </div>
     </a>
-    <button class="menu" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    <button class="menu-toggle" id="menuBtn" aria-label="Menú">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
     </button>
     <nav class="links" id="navLinks">
       <a href="#servicios">Servicios</a>
@@ -206,337 +382,352 @@ footer{background:#050f1c;color:#64748b;padding:40px 0;border-top:1px solid rgba
       <a href="#nosotros">Nosotros</a>
       <a href="#proceso">Proceso</a>
       <a href="#contacto">Contacto</a>
-      <a class="navcta" href="#contacto">Solicitar asesoría <span class="arrow">↗</span></a>
+      <a class="btn-premium" href="#contacto">Solicitar asesoría <span class="arrow">↗</span></a>
     </nav>
   </div>
 </header>
 
 <main>
+<!-- HERO -->
 <section class="hero" id="inicio">
- <div class="wrap hero-grid">
-  <div data-aos="fade-right" data-aos-duration="1000">
-   <div class="eyebrow">Tu negocio, con rumbo claro</div>
-   <h1>Decisiones inteligentes. <em>Tranquilidad contable.</em></h1>
-   <p>Te ayudamos a ordenar tus obligaciones contables y tributarias para que puedas concentrarte en hacer crecer tu negocio, con orientación clara y cercana.</p>
-   <div class="actions">
-     <a class="btn gold" href="#contacto">Quiero una asesoría <span class="arrow">↗</span></a>
-     <a class="btn outline" href="#servicios">Conoce nuestros servicios</a>
-   </div>
-   <div class="trustline">
-     <span>Atención personalizada</span>
-     <span>Orientación tributaria</span>
-     <span>Olmos, Lambayeque</span>
-   </div>
+  <div class="wrap hero-grid">
+    <div data-aos="fade-up" data-aos-duration="1000">
+      <div class="eyebrow">Tu negocio, con rumbo claro</div>
+      <h1>Decisiones inteligentes. <em>Tranquilidad contable.</em></h1>
+      <p>Ordenamos tus obligaciones contables y tributarias con precisión estratégica, para que te concentres únicamente en hacer crecer tu negocio.</p>
+      <div class="hero-actions">
+        <a class="btn-premium" href="#contacto">Quiero una asesoría <span class="arrow">↗</span></a>
+        <a class="btn-outline" href="#servicios">Explorar servicios</a>
+      </div>
+      <div class="trust-badges">
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Atención 100% personalizada</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Orientación tributaria experta</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Olmos, Lambayeque</div>
+      </div>
+    </div>
+    
+    <aside class="hero-card" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+      <span class="tag">FinWise · Contabilidad con propósito</span>
+      <h3>Más claridad para tus números. Más enfoque para tus metas.</h3>
+      <p>Soluciones contables de alto nivel pensadas para emprendedores y empresas que exigen excelencia.</p>
+      
+      <div class="metric-row">
+        <div class="metric-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
+        <div class="metric-text"><strong>Gestión tributaria</strong><span>Declaraciones y cumplimiento normativo</span></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+        <div class="metric-text"><strong>Asesoría cercana</strong><span>Explicaciones claras, sin tecnicismos</span></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></div>
+        <div class="metric-text"><strong>Enfoque estratégico</strong><span>Datos útiles para tomar mejores decisiones</span></div>
+      </div>
+    </aside>
   </div>
-  
-  <aside class="hero-card" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-   <div class="mini">FinWise · Contabilidad con propósito</div>
-   <h2>Más claridad para tus números. Más enfoque para tus metas.</h2>
-   <p>Soluciones contables pensadas para emprendedores, negocios y personas naturales.</p>
-   
-   <div class="metric">
-     <div class="metric-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
-     <div><strong>Gestión tributaria</strong><small>Declaraciones y cumplimiento</small></div>
-   </div>
-   <div class="metric">
-     <div class="metric-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
-     <div><strong>Asesoría cercana</strong><small>Explicaciones claras, sin complicaciones</small></div>
-   </div>
-   <div class="metric">
-     <div class="metric-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></div>
-     <div><strong>Enfoque en tu negocio</strong><small>Información para tomar mejores decisiones</small></div>
-   </div>
-  </aside>
- </div>
 </section>
 
+<!-- SERVICES -->
 <section class="services" id="servicios">
- <div class="wrap">
-  <div class="section-head" data-aos="fade-up">
-    <div class="eyebrow">Nuestros servicios</div>
-    <h2>Soluciones contables para avanzar con confianza</h2>
-    <p>Te acompañamos en las tareas clave para mantener tu información organizada y atender tus obligaciones.</p>
+  <div class="wrap">
+    <div class="section-header" data-aos="fade-up">
+      <div class="eyebrow">Nuestros servicios</div>
+      <h2>Soluciones contables para avanzar con confianza</h2>
+      <p>Te acompañamos en las tareas clave para mantener tu información impecable y cumplir con tus obligaciones.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
+        <h3>Declaraciones tributarias</h3>
+        <p>Apoyo experto en declaraciones mensuales y anuales, revisión exhaustiva y orientación sobre obligaciones.</p>
+        <a href="#contacto" class="service-link" data-service="Declaraciones tributarias">Consultar servicio <span class="arrow">↗</span></a>
+      </article>
+      
+      <article class="service-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+        <h3>Facturación electrónica</h3>
+        <p>Orientación precisa para emitir comprobantes y organizar tus documentos de ventas y compras.</p>
+        <a href="#contacto" class="service-link" data-service="Facturación electrónica">Consultar servicio <span class="arrow">↗</span></a>
+      </article>
+
+      <article class="service-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4 8 4v14"></path><path d="M17 21v-8.5a1.5 1.5 0 0 0-3 0V21"></path></svg></div>
+        <h3>RUC y trámites SUNAT</h3>
+        <p>Gestión y orientación para obtener tu RUC, actualizar datos y resolver cualquier consulta con SUNAT.</p>
+        <a href="#contacto" class="service-link" data-service="RUC y trámites SUNAT">Consultar servicio <span class="arrow">↗</span></a>
+      </article>
+
+      <article class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
+        <h3>Contabilidad para negocios</h3>
+        <p>Organización y revisión profesional de información contable para pequeñas empresas y emprendimientos.</p>
+        <a href="#contacto" class="service-link" data-service="Contabilidad para negocios">Consultar servicio <span class="arrow">↗</span></a>
+      </article>
+
+      <article class="service-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
+        <h3>Asesoría financiera</h3>
+        <p>Apoyo para comprender ingresos, gastos y métricas clave para planificar el crecimiento de tu negocio.</p>
+        <a href="#contacto" class="service-link" data-service="Asesoría financiera">Consultar servicio <span class="arrow">↗</span></a>
+      </article>
+
+      <article class="service-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+        <h3>Consultas y orientación</h3>
+        <p>Resolvemos tus dudas específicas y te ayudamos a trazar los siguientes pasos según tu situación.</p>
+        <a href="#contacto" class="service-link" data-service="Consultas y orientación">Consultar servicio <span class="arrow">↗</span></a>
+      </article>
+    </div>
   </div>
-  <div class="cards">
-   <article class="card" data-aos="fade-up" data-aos-delay="100">
-     <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
-     <h3>Declaraciones tributarias</h3>
-     <p>Apoyo en declaraciones mensuales y anuales, revisión de información y orientación sobre obligaciones.</p>
-     <a href="#contacto" data-service="Declaraciones tributarias">Consultar servicio <span class="arrow">↗</span></a>
-   </article>
-   
-   <article class="card" data-aos="fade-up" data-aos-delay="200">
-     <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
-     <h3>Facturación electrónica</h3>
-     <p>Orientación para emitir comprobantes y organizar tus documentos de ventas y compras.</p>
-     <a href="#contacto" data-service="Facturación electrónica">Consultar servicio <span class="arrow">↗</span></a>
-   </article>
-
-   <article class="card" data-aos="fade-up" data-aos-delay="300">
-     <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4 8 4v14"></path><path d="M17 21v-8.5a1.5 1.5 0 0 0-3 0V21"></path></svg></div>
-     <h3>RUC y trámites SUNAT</h3>
-     <p>Orientación para gestionar tu RUC, actualizar datos y resolver consultas relacionadas con SUNAT.</p>
-     <a href="#contacto" data-service="RUC y trámites SUNAT">Consultar servicio <span class="arrow">↗</span></a>
-   </article>
-
-   <article class="card" data-aos="fade-up" data-aos-delay="100">
-     <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
-     <h3>Contabilidad para negocios</h3>
-     <p>Organización y revisión de información contable para pequeñas empresas y emprendimientos.</p>
-     <a href="#contacto" data-service="Contabilidad para negocios">Consultar servicio <span class="arrow">↗</span></a>
-   </article>
-
-   <article class="card" data-aos="fade-up" data-aos-delay="200">
-     <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
-     <h3>Asesoría financiera</h3>
-     <p>Apoyo para comprender ingresos, gastos y datos útiles para planificar mejor las decisiones del negocio.</p>
-     <a href="#contacto" data-service="Asesoría financiera">Consultar servicio <span class="arrow">↗</span></a>
-   </article>
-
-   <article class="card" data-aos="fade-up" data-aos-delay="300">
-     <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
-     <h3>Consultas y orientación</h3>
-     <p>Resolvemos tus dudas y te ayudamos a identificar los siguientes pasos según tu situación.</p>
-     <a href="#contacto" data-service="Consultas y orientación">Consultar servicio <span class="arrow">↗</span></a>
-   </article>
-  </div>
- </div>
 </section>
 
+<!-- DIGITAL PRODUCT -->
 <section class="digital" id="herramientas">
- <div class="wrap">
-  <div class="section-head" data-aos="fade-up">
-    <div class="eyebrow">FinWise · Herramientas digitales</div>
-    <h2>Tu negocio más organizado. Tus números más claros.</h2>
-    <p>Recursos prácticos para ayudarte a llevar un mejor control de tu negocio, incluso si estás empezando.</p>
-  </div>
-  <div class="digital-panel" data-aos="zoom-in" data-aos-duration="800">
-   <div>
-    <div class="eyebrow">Organiza tu negocio paso a paso</div>
-    <h2>Ten tus ingresos, gastos y pendientes en un solo lugar.</h2>
-    <p>Con el Kit de Control para Negocios puedes empezar a ordenar la información básica de tu emprendimiento con una plantilla sencilla.</p>
-    <ul class="digital-list">
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Registro de ingresos y gastos</li>
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Seguimiento de cuentas por cobrar</li>
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Resumen automático para revisar tus números</li>
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Guía breve para comenzar a utilizarlo</li>
-    </ul>
-    <p class="digital-small">Herramienta de organización. No reemplaza una asesoría contable o tributaria personalizada.</p>
-   </div>
-   <div class="digital-product">
-    <span class="tag">Producto digital</span>
-    <h3>Kit de Control para Negocios</h3>
-    <p>Plantilla de control para pequeños negocios y emprendedores.</p>
-    <div class="price-line"><strong>S/ 29</strong><span>pago único · precio de lanzamiento</span></div>
-    <p class="digital-small">Antes de comprar, consulta compatibilidad con tu versión de Excel y qué archivos incluye la entrega.</p>
-    <a class="btn gold" id="kitWhatsApp" href="https://wa.me/51947531146?text=Hola%2C%20FinWise%20Strategies.%20Quisiera%20informaci%C3%B3n%20sobre%20el%20Kit%20de%20Control%20para%20Negocios%20de%20S%2F%2029." target="_blank" rel="noopener">Consultar / solicitar el kit <span class="arrow">↗</span></a>
-   </div>
-  </div>
- </div>
-</section>
-
-<section id="nosotros">
- <div class="wrap about-grid">
-  <div class="about-panel" data-aos="fade-right">
-    <div>
-      <div class="eyebrow">FinWise Strategies</div>
-      <div class="big">Confianza en cada número.</div>
+  <div class="wrap">
+    <div class="section-header" data-aos="fade-up">
+      <div class="eyebrow">Herramientas digitales</div>
+      <h2>Tu negocio más organizado. Tus números más claros.</h2>
+      <p>Recursos prácticos de alta utilidad para llevar un control profesional, incluso si estás empezando.</p>
     </div>
-    <p>Un aliado contable para que avances con información más clara y ordenada.</p>
-  </div>
-  <div class="about-copy" data-aos="fade-left">
-    <div class="eyebrow">Quiénes somos</div>
-    <h2>Una forma más clara de llevar tu contabilidad.</h2>
-    <p>En FinWise Strategies creemos que entender tus números ayuda a tomar mejores decisiones. Por eso buscamos ofrecer una atención ordenada, cercana y adaptada a las necesidades de cada cliente.</p>
-    <p>Atendemos consultas de emprendedores, empresas y personas naturales que necesitan orientación contable y tributaria.</p>
-    <div class="checks">
-      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Atención personalizada</div>
-      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Comunicación directa</div>
-      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Información organizada</div>
-      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Orientación práctica</div>
+    <div class="digital-showcase" data-aos="zoom-in" data-aos-duration="800">
+      <div class="digital-content">
+        <div class="eyebrow">Organiza tu negocio paso a paso</div>
+        <h3>Ten tus ingresos, gastos y pendientes en un solo lugar.</h3>
+        <p style="color: var(--text-muted); line-height: 1.8;">Con el Kit de Control para Negocios puedes empezar a ordenar la información básica de tu emprendimiento con una plantilla profesional y sencilla.</p>
+        <ul class="digital-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Registro detallado de ingresos y gastos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Seguimiento automatizado de cuentas por cobrar</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Resumen ejecutivo para revisar tus números</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Guía breve de implementación inmediata</li>
+        </ul>
+      </div>
+      <div class="product-card">
+        <span class="product-badge">Producto Digital</span>
+        <h4>Kit de Control para Negocios</h4>
+        <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 8px;">Plantilla de control premium para pequeños negocios y emprendedores.</p>
+        <div class="price-tag">
+          <strong>S/ 29</strong>
+          <span>pago único · precio de lanzamiento</span>
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5;">Antes de adquirir, consulta compatibilidad con tu versión de Excel y el contenido exacto de la entrega.</p>
+        <a class="btn-premium" id="kitWhatsApp" href="https://wa.me/51947531146?text=Hola%2C%20FinWise%20Strategies.%20Quisiera%20informaci%C3%B3n%20sobre%20el%20Kit%20de%20Control%20para%20Negocios%20de%20S%2F%2029." target="_blank" rel="noopener">
+          Solicitar el kit ahora <span class="arrow">↗</span>
+        </a>
+      </div>
     </div>
   </div>
- </div>
 </section>
 
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-visual" data-aos="fade-right">
+      <div>
+        <div class="eyebrow" style="color: var(--gold-light);">FinWise Strategies</div>
+        <h3>Confianza en<br>cada número.</h3>
+      </div>
+      <p>Un aliado contable estratégico para que avances con información clara, ordenada y accionable.</p>
+    </div>
+    <div class="about-content" data-aos="fade-left">
+      <div class="eyebrow" style="color: var(--gold);">Quiénes somos</div>
+      <h2>Una forma más clara y profesional de llevar tu contabilidad.</h2>
+      <p>En FinWise Strategies creemos que entender tus números es el primer paso para tomar mejores decisiones. Por eso, ofrecemos una atención ordenada, cercana y adaptada a la realidad de cada cliente.</p>
+      <p>Atendemos consultas de emprendedores, empresas y personas naturales que exigen orientación contable y tributaria de calidad.</p>
+      <div class="features-grid">
+        <div class="feature-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Atención personalizada</div>
+        <div class="feature-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Comunicación directa</div>
+        <div class="feature-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Información organizada</div>
+        <div class="feature-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Orientación práctica</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
 <section class="steps" id="proceso">
- <div class="wrap">
-  <div class="section-head" data-aos="fade-up">
-    <div class="eyebrow">Cómo trabajamos</div>
-    <h2>Empezar es sencillo</h2>
-    <p>Cuéntanos qué necesitas y te orientaremos sobre el siguiente paso.</p>
+  <div class="wrap">
+    <div class="section-header" data-aos="fade-up">
+      <div class="eyebrow">Cómo trabajamos</div>
+      <h2>Empezar es sencillo</h2>
+      <p>Cuéntanos qué necesitas y te orientaremos con total transparencia sobre el siguiente paso.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="step-number">01</div>
+        <h3>Nos cuentas tu situación</h3>
+        <p>Completa el formulario o escríbenos por WhatsApp con tu consulta inicial.</p>
+      </div>
+      <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="step-number">02</div>
+        <h3>Revisamos lo que necesitas</h3>
+        <p>Identificamos el tipo de apoyo y la información necesaria para orientarte correctamente.</p>
+      </div>
+      <div class="step-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="step-number">03</div>
+        <h3>Coordinamos la atención</h3>
+        <p>Conversamos contigo sobre el servicio, los pasos a seguir y las condiciones aplicables.</p>
+      </div>
+    </div>
   </div>
-  <div class="steps-grid">
-   <div class="step" data-aos="fade-up" data-aos-delay="100">
-     <b>01</b>
-     <h3>Nos cuentas tu situación</h3>
-     <p>Completa el formulario o escríbenos por WhatsApp con tu consulta.</p>
-   </div>
-   <div class="step" data-aos="fade-up" data-aos-delay="200">
-     <b>02</b>
-     <h3>Revisamos lo que necesitas</h3>
-     <p>Identificamos el tipo de apoyo y la información necesaria para orientarte.</p>
-   </div>
-   <div class="step" data-aos="fade-up" data-aos-delay="300">
-     <b>03</b>
-     <h3>Coordinamos la atención</h3>
-     <p>Conversamos contigo sobre el servicio, los pasos y las condiciones aplicables.</p>
-   </div>
-  </div>
- </div>
 </section>
 
+<!-- CONTACT -->
 <section class="contact" id="contacto">
- <div class="wrap">
-  <div class="section-head" data-aos="fade-up">
-    <div class="eyebrow">Hablemos de tu negocio</div>
-    <h2>Da el siguiente paso con FinWise</h2>
-    <p>Déjanos tus datos y prepara un mensaje para coordinar una consulta.</p>
-  </div>
-  <div class="contact-grid" data-aos="fade-up" data-aos-duration="800">
-   <div class="contact-copy">
-     <div class="eyebrow">Contacto directo</div>
-     <h2>Estamos listos para escucharte.</h2>
-     <p>Cuéntanos qué necesitas y te indicaremos cómo podemos ayudarte.</p>
-     
-     <div class="contact-item">
-       <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
-       <div><strong>Ubicación</strong><small>Olmos – Lambayeque, Perú</small></div>
-     </div>
-     <div class="contact-item">
-       <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
-       <div><strong>WhatsApp</strong><small>947 531 146</small></div>
-     </div>
-     <div class="contact-item">
-       <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
-       <div><strong>Redes sociales</strong><small>Enlaces oficiales por agregar</small></div>
-     </div>
-   </div>
-   
-   <form class="formbox" id="leadForm">
-    <h3>Solicita información</h3>
-    <p>Completa los campos. Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
-    <div class="formgrid">
-     <div class="field">
-       <label for="name">Nombre *</label>
-       <input id="name" name="name" required autocomplete="name" placeholder="Tu nombre completo">
-     </div>
-     <div class="field">
-       <label for="phone">Teléfono</label>
-       <input id="phone" name="phone" autocomplete="tel" placeholder="Tu número de contacto">
-     </div>
-     <div class="field full">
-       <label for="service">¿Qué servicio necesitas? *</label>
-       <select id="service" name="service" required>
-         <option value="">Selecciona un servicio</option>
-         <option>Declaraciones tributarias</option>
-         <option>Facturación electrónica</option>
-         <option>RUC y trámites SUNAT</option>
-         <option>Contabilidad para negocios</option>
-         <option>Asesoría financiera</option>
-         <option>Consultas y orientación</option>
-         <option>Kit de Control para Negocios</option>
-         <option>Otro servicio</option>
-       </select>
-     </div>
-     <div class="field full">
-       <label for="message">Cuéntanos brevemente</label>
-       <textarea id="message" name="message" placeholder="Escribe tu consulta (opcional)"></textarea>
-     </div>
+  <div class="wrap">
+    <div class="section-header" data-aos="fade-up">
+      <div class="eyebrow">Hablemos de tu negocio</div>
+      <h2>Da el siguiente paso con FinWise</h2>
+      <p>Déjanos tus datos y prepara un mensaje para coordinar una consulta estratégica.</p>
     </div>
-    <button class="btn gold" type="submit">Enviar consulta por WhatsApp <span class="arrow">↗</span></button>
-    <p class="note">Este formulario no guarda datos en una base de datos: prepara el mensaje para que tú lo envíes por WhatsApp de forma segura.</p>
-   </form>
+    <div class="contact-wrapper" data-aos="fade-up" data-aos-duration="800">
+      <div class="contact-info">
+        <div class="eyebrow" style="color: var(--gold-light);">Contacto directo</div>
+        <h2>Estamos listos para escucharte.</h2>
+        <p>Cuéntanos qué necesitas y te indicaremos exactamente cómo podemos ayudarte a alcanzar tus objetivos.</p>
+        
+        <div class="contact-detail">
+          <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+          <div><strong>Ubicación</strong><span>Olmos – Lambayeque, Perú</span></div>
+        </div>
+        <div class="contact-detail">
+          <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+          <div><strong>WhatsApp</strong><span>947 531 146</span></div>
+        </div>
+        <div class="contact-detail">
+          <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+          <div><strong>Redes sociales</strong><span>Enlaces oficiales por agregar</span></div>
+        </div>
+      </div>
+      
+      <form class="contact-form-box" id="leadForm">
+        <h3>Solicita información</h3>
+        <p>Completa los campos. Se abrirá WhatsApp con tu mensaje estructurado y listo para enviar.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Nombre completo *</label>
+            <input id="name" name="name" required autocomplete="name" placeholder="Ej. Juan Pérez">
+          </div>
+          <div class="form-group">
+            <label for="phone">Teléfono</label>
+            <input id="phone" name="phone" autocomplete="tel" placeholder="Ej. 987 654 321">
+          </div>
+          <div class="form-group full">
+            <label for="service">¿Qué servicio necesitas? *</label>
+            <select id="service" name="service" required>
+              <option value="">Selecciona una opción</option>
+              <option>Declaraciones tributarias</option>
+              <option>Facturación electrónica</option>
+              <option>RUC y trámites SUNAT</option>
+              <option>Contabilidad para negocios</option>
+              <option>Asesoría financiera</option>
+              <option>Consultas y orientación</option>
+              <option>Kit de Control para Negocios</option>
+              <option>Otro servicio</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="message">Cuéntanos brevemente</label>
+            <textarea id="message" name="message" placeholder="Describe tu consulta o situación actual (opcional)"></textarea>
+          </div>
+        </div>
+        <button class="btn-premium" type="submit" style="width: 100%; justify-content: center; margin-top: 12px; padding: 18px;">
+          Enviar consulta por WhatsApp <span class="arrow">↗</span>
+        </button>
+        <p class="form-disclaimer">Este formulario no guarda datos en servidores. Solo estructura tu mensaje para que lo envíes de forma segura a nuestro WhatsApp oficial.</p>
+      </form>
+    </div>
   </div>
- </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap footer-row">
-    <div>
-      <strong>FinWise Strategies</strong><br>
-      <small>Estudio Contable · Olmos, Lambayeque</small>
+  <div class="wrap footer-content">
+    <div class="footer-brand">
+      <strong>FinWise Strategies</strong>
+      <span style="font-size: 14px;">Estudio Contable · Olmos, Lambayeque</span>
     </div>
-    <div class="social">
+    <div class="footer-links">
       <a href="#" data-social="facebook">Facebook</a>
       <a href="#" data-social="instagram">Instagram</a>
       <a href="#" data-social="tiktok">TikTok</a>
     </div>
-    <small>© <span id="year"></span> FinWise Strategies</small>
+    <small style="font-size: 13px;">© <span id="year"></span> FinWise Strategies. Todos los derechos reservados.</small>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/51947531146" target="_blank" aria-label="Contactar a FinWise por WhatsApp">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+<a class="wa-float" href="https://wa.me/51947531146" target="_blank" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   <span>WhatsApp</span>
 </a>
 
-<!-- Scripts -->
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-// Inicializar animaciones al hacer scroll
+// Inicialización Premium de Animaciones
 AOS.init({
-  once: true, // La animación solo ocurre una vez
-  offset: 100, // Comienza un poco antes de llegar al elemento
-  duration: 800,
-  easing: 'ease-out-cubic'
+  once: true,
+  offset: 80,
+  duration: 900,
+  easing: 'cubic-bezier(0.16, 1, 0.3, 1)' // Curva de animación suave y elegante
 });
 
-// CONFIGURACIÓN
 const WHATSAPP_NUMBER = "51947531146";
-const SOCIAL_LINKS = {
-  facebook: "", 
-  instagram: "", 
-  tiktok: "" 
-};
+const SOCIAL_LINKS = { facebook: "", instagram: "", tiktok: "" };
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Menú móvil
-const menuBtn = document.getElementById("menuBtn"), navLinks = document.getElementById("navLinks");
-menuBtn.addEventListener("click",()=>{
-  const open=navLinks.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded",String(open));
-  menuBtn.innerHTML = open ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
 });
 
-navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-  navLinks.classList.remove("open");
-  menuBtn.setAttribute("aria-expanded","false");
-  menuBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
-}));
+// Cerrar menú al hacer clic en un enlace
+navLinks.querySelectorAll("a").forEach(a => {
+  a.addEventListener("click", () => navLinks.classList.remove("active"));
+});
 
-// Autocompletar servicio desde las tarjetas
-document.querySelectorAll("[data-service]").forEach(a=>a.addEventListener("click",()=>{
-  document.getElementById("service").value=a.dataset.service;
-}));
+// Autocompletar servicio desde tarjetas
+document.querySelectorAll("[data-service]").forEach(a => {
+  a.addEventListener("click", (e) => {
+    // Solo prevenir si es un enlace de servicio dentro de la misma página
+    const select = document.getElementById("service");
+    if(select) {
+      select.value = a.dataset.service;
+      // Scroll suave al formulario
+      document.getElementById("contacto").scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
 
-// Enlaces sociales
-document.querySelectorAll("[data-social]").forEach(a=>{
-  const key=a.dataset.social;
-  if(SOCIAL_LINKS[key]) a.href=SOCIAL_LINKS[key];
-  else {
-    a.href="#contacto";
-    a.addEventListener("click",e=>{
+// Validación de redes sociales
+document.querySelectorAll("[data-social]").forEach(a => {
+  const key = a.dataset.social;
+  if (!SOCIAL_LINKS[key]) {
+    a.addEventListener("click", e => {
       e.preventDefault();
-      alert("Agrega el enlace oficial de "+key+" en la configuración del archivo index.html antes de publicar.");
+      alert(`Próximamente: enlace oficial de ${key}`);
     });
+  } else {
+    a.href = SOCIAL_LINKS[key];
   }
 });
 
 // Formulario a WhatsApp
-document.getElementById("leadForm").addEventListener("submit",e=>{
- e.preventDefault();
- const n=document.getElementById("name").value.trim(), 
-       p=document.getElementById("phone").value.trim(), 
-       s=document.getElementById("service").value, 
-       m=document.getElementById("message").value.trim();
- 
- if(!n||!s){alert("Completa tu nombre y selecciona un servicio.");return}
- 
- const text=`Hola, FinWise Strategies. Mi nombre es ${n}.${p?" Mi teléfono es "+p+".":""}\nServicio de interés: ${s}.\n${m?"Consulta: "+m:"Quisiera recibir información, por favor."}`;
- window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,"_blank","noopener");
+document.getElementById("leadForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = document.getElementById("name").value.trim();
+  const p = document.getElementById("phone").value.trim();
+  const s = document.getElementById("service").value;
+  const m = document.getElementById("message").value.trim();
+  
+  if (!n || !s) {
+    alert("Por favor, completa tu nombre y selecciona un servicio.");
+    return;
+  }
+  
+  const text = `Hola, FinWise Strategies. Mi nombre es ${n}.${p ? " Mi teléfono es " + p + "." : ""}\nServicio de interés: ${s}.\n${m ? "Consulta: " + m : "Quisiera recibir información detallada, por favor."}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 });
 </script>
 </body>
