@@ -46,6 +46,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* TEXTURA DE RUIDO */
 body::before {
   content: "";
   position: fixed;
@@ -80,7 +81,7 @@ a { text-decoration: none; color: inherit; transition: color 0.3s var(--ease-pre
   z-index: 200; width: 0;
 }
 
-/* HEADER */
+/* HEADER & NAV */
 header {
   position: sticky; top: 0; z-index: 100;
   background: rgba(5, 10, 20, 0.85);
@@ -489,9 +490,131 @@ footer { background: var(--bg-dark); border-top: 1px solid var(--border-subtle);
   .wa-float { padding: 16px; border-radius: 50%; bottom: 24px; right: 24px; }
   .about-visual::before { width: 200px; height: 200px; right: -20px; bottom: -20px; }
 }
+
+/* =========================================
+   🎄 EFECTOS NAVIDEÑOS PREMIUM 🎄
+   ========================================= */
+
+/* 1. NIEVE CAYENDO */
+.snow-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9990;
+  overflow: hidden;
+}
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(105vh); }
+}
+
+/* 2. BANNER FELIZ NAVIDAD */
+.xmas-banner {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  background: linear-gradient(90deg, var(--bg-dark) 0%, #1a2a40 50%, var(--bg-dark) 100%);
+  color: var(--gold);
+  text-align: center;
+  padding: 12px 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  z-index: 1000;
+  border-bottom: 1px solid var(--gold-dim);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  transform: translateY(-100%);
+  animation: slideDown 1s var(--ease-premium) forwards 1s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+.xmas-banner span {
+  background: linear-gradient(to right, var(--gold), #fff, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+  animation: shine 3s linear infinite;
+}
+@keyframes slideDown { to { transform: translateY(0); } }
+@keyframes shine { to { background-position: 200% center; } }
+
+/* Ajustar header por el banner */
+header { top: 48px; }
+@media(max-width: 768px) { 
+  .xmas-banner { font-size: 13px; padding: 10px; }
+  header { top: 42px; }
+  .links { top: 122px; } /* Ajuste menú móvil */
+}
+
+/* 3. MUÑECO DE NIEVE ANIMADO */
+.snowman-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9991;
+  pointer-events: none;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  0% { transform: rotate(-3deg) translateY(0); }
+  100% { transform: rotate(3deg) translateY(-5px); }
+}
+.snowman-svg {
+  width: 80px;
+  height: auto;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+}
+/* Ocultar muñeco en móviles muy pequeños para no tapar contenido */
+@media(max-width: 480px) { .snowman-container { transform: scale(0.7); transform-origin: bottom left; } }
+
 </style>
 </head>
 <body>
+
+<!-- 🎄 ELEMENTOS NAVIDEÑOS 🎄 -->
+<div class="snow-container" id="snowContainer"></div>
+
+<div class="xmas-banner">
+  <span>❄️ FELIZ NAVIDAD Y PRÓSPERO AÑO 2027 ❄️</span>
+</div>
+
+<div class="snowman-container">
+  <!-- SVG Muñeco de Nieve Minimalista Premium -->
+  <svg class="snowman-svg" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+    <!-- Cuerpo -->
+    <circle cx="50" cy="110" r="35" fill="#f8fafc" />
+    <circle cx="50" cy="65" r="25" fill="#f8fafc" />
+    <!-- Ojos -->
+    <circle cx="42" cy="58" r="2.5" fill="#0f172a" />
+    <circle cx="58" cy="58" r="2.5" fill="#0f172a" />
+    <!-- Nariz -->
+    <polygon points="50,62 50,68 62,65" fill="#ea580c" />
+    <!-- Botones -->
+    <circle cx="50" cy="80" r="2" fill="#0f172a" />
+    <circle cx="50" cy="95" r="2" fill="#0f172a" />
+    <circle cx="50" cy="110" r="2" fill="#0f172a" />
+    <!-- Bufanda Dorada -->
+    <path d="M28 75 Q50 85 72 75 L75 85 Q50 95 25 85 Z" fill="#C9A962" />
+    <path d="M65 80 L60 115 L72 115 L68 80 Z" fill="#C9A962" />
+    <!-- Sombrero -->
+    <rect x="35" y="30" width="30" height="25" rx="2" fill="#0f172a" />
+    <rect x="25" y="50" width="50" height="5" rx="2" fill="#0f172a" />
+    <rect x="35" y="48" width="30" height="4" fill="#C9A962" />
+    <!-- Brazos Ramitas -->
+    <path d="M25 70 L5 55 M15 62 L10 50" stroke="#475569" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M75 70 L95 55 M85 62 L90 50" stroke="#475569" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </svg>
+</div>
 
 <!-- LOADER -->
 <div class="loader" id="loader"><img src="logo-finwise.png" alt="FinWise Strategies"></div>
@@ -1023,6 +1146,41 @@ function calc() {
 }
 [qReg, qTip, qComp, ...document.querySelectorAll('.q-svc')].forEach(el => el.addEventListener('input', () => { qCompVal.textContent = qComp.value; calc(); }));
 calc();
+
+// =========================================
+// ❄️ GENERADOR DE NIEVE ❄️
+// =========================================
+function createSnow() {
+  const container = document.getElementById('snowContainer');
+  const snowflakesCount = 50; // Cantidad de copos
+  
+  for (let i = 0; i < snowflakesCount; i++) {
+    const flake = document.createElement('div');
+    flake.classList.add('snowflake');
+    
+    // Tamaño aleatorio entre 2px y 6px
+    const size = Math.random() * 4 + 2;
+    flake.style.width = `${size}px`;
+    flake.style.height = `${size}px`;
+    
+    // Posición horizontal aleatoria
+    flake.style.left = `${Math.random() * 100}vw`;
+    
+    // Duración de caída aleatoria (entre 5s y 15s)
+    const duration = Math.random() * 10 + 5;
+    flake.style.animationDuration = `${duration}s`;
+    
+    // Retraso aleatorio para que no caigan todos juntos
+    flake.style.animationDelay = `${Math.random() * 10}s`;
+    
+    // Opacidad variable
+    flake.style.opacity = Math.random() * 0.5 + 0.3;
+    
+    container.appendChild(flake);
+  }
+}
+createSnow();
+
 </script>
 </body>
 </html>
